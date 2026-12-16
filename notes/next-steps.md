@@ -1,11 +1,34 @@
-# Next steps (not started yet — scoped here so the session doesn't lose them)
+# Next steps
 
-Two directions, from kt's own roadmap (P2: "find and fix in robot
-middleware"). Neither is attempted in this build; both need real compute
-time (minutes, CPU-only — no GPU needed) that this build intentionally
-stayed under.
+## Update, Dec 17 2026: direction 1 below was started — see fastdds-ext/
 
-## 1. Point the same shape at real Fast DDS
+Built, against a real fresh clone of eProsima/Fast-DDS (3.4.x, commit
+be2655a): an extended OSS-Fuzz-style harness that actually associates a
+matched reader, unlike the stock harness (which cannot reach DATA_FRAG
+reassembly at all — confirmed directly, not just by reading source).
+Details, reproduction steps, and a coverage comparison are in
+`fastdds-ext/README.md` and `fastdds-ext/REPRODUCE.md`.
+
+**A crash was found in the real library and is deliberately not detailed
+in this public repo yet.** It looks like a genuine, apparently-unpatched
+unbounded-allocation issue (same structural class as this repo's own
+Bug B, independently found in the real DATA_FRAG reassembly path, not
+copied from the model). Full technical detail, the trigger, and the ASan
+trace are written up privately (not committed here) pending: (1) a more
+careful check that it isn't a near-duplicate of an existing GHSA advisory,
+and (2) private disclosure to eProsima via GitHub's "Report a
+vulnerability" flow on eProsima/Fast-DDS before any public detail,
+including in this repo, a paper, or a poster. This is standard practice
+for a live finding in software used in ROS 2 deployments — not optional
+caution. Ask Claude (this session or a new one) for the write-up when
+ready to act on it; it knows where it's kept.
+
+Two research directions remain, from kt's own roadmap (P2: "find and fix
+in robot middleware"). Direction 2 is entirely unstarted; direction 1 is
+now partially started (see above) but the comparative-campaign and
+AI-patcher pieces below are not.
+
+## 1. Point the same shape at real Fast DDS (partially started — see above)
 
 Question: does a fuzzer that understands RTPS DATA_FRAG structure find
 crashes in the real eProsima Fast DDS receive path that the existing
