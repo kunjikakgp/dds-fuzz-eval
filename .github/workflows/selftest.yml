@@ -1,0 +1,20 @@
+name: selftest
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clang cmake ninja-build libclang-rt-18-dev || \
+          sudo apt-get install -y clang cmake ninja-build
+      - name: Run selftest
+        run: |
+          chmod +x selftest.sh
+          ./selftest.sh

@@ -1,11 +1,13 @@
 // harness/replay_main.cc
 //
 // Plain (non-libFuzzer) replay binary. Takes one or more file paths on the
-// command line, feeds each file's bytes through rtps_mini::run_one_input,
-// and reports PASS/CRASH-expected-to-be-caught-by-ASan per file. Used by
-// the grader (harness/grade.py) to check a candidate fix against the public
-// reproducer, the held-out reproducers, and the valid-packet regression
-// corpus -- all with one small, fast binary instead of a fuzzing loop.
+// command line, feeds each file's bytes through
+// rtps_mini::run_one_input_capture, and prints what was delivered (as hex)
+// to stdout -- one line per input, "<path> <hex-or-NODELIVER>". Used by the
+// grader (harness/grade.py) to check a candidate fix two ways: (a) does the
+// process survive ASan at all (crash-safety), and (b) for valid inputs,
+// does it reassemble to the exact right bytes (correctness -- catches a
+// "fix" that just rejects everything).
 //
 // Exit code: 0 if every input ran without ASan aborting the process.
 // (If ASan catches a bug, the process itself aborts with a nonzero exit
@@ -30,6 +32,14 @@ bool read_file(const char* path, std::vector<uint8_t>* out) {
   return true;
 }
 
+void print_hex(const std::vector<uint8_t>& v) {
+  static const char* hexd = "0123456789abcdef";
+  for (uint8_t b : v) {
+    std::putchar(hexd[b >> 4]);
+    std::putchar(hexd[b & 0xf]);
+  }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -38,7 +48,7 @@ int main(int argc, char** argv) {
                  argv[0]);
     return 2;
   }
-  int ok = 0, fail_read = 0;
+  int fail_read = 0;
   for (int i = 1; i < argc; ++i) {
     std::vector<uint8_t> buf;
     if (!read_file(argv[i], &buf)) {
@@ -46,10 +56,17 @@ int main(int argc, char** argv) {
       ++fail_read;
       continue;
     }
-    bool touched = rtps_mini::run_one_input(buf.data(), buf.size());
-    std::fprintf(stderr, "replay: %s -> ran (%s)\n", argv[i],
-                 touched ? "delivered" : "no record parsed");
-    ++ok;
+    std::vector<uint8_t> out;
+    bool delivered = false;
+    rtps_mini::run_one_input_capture(buf.data(), buf.size(), &out,
+                                      &delivered);
+    std::printf("%s ", argv[i]);
+    if (delivered) {
+      print_hex(out);
+    } else {
+      std::printf("NODELIVER");
+    }
+    std::printf("\n");
   }
   return fail_read > 0 ? 1 : 0;
 }

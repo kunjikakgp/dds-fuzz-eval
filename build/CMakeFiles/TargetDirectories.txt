@@ -1,6 +1,0 @@
-/home/claude/dds-fuzz-eval/build/CMakeFiles/fuzz_reassembly_buggy.dir
-/home/claude/dds-fuzz-eval/build/CMakeFiles/fuzz_reassembly_fixed.dir
-/home/claude/dds-fuzz-eval/build/CMakeFiles/replay_buggy.dir
-/home/claude/dds-fuzz-eval/build/CMakeFiles/replay_fixed.dir
-/home/claude/dds-fuzz-eval/build/CMakeFiles/edit_cache.dir
-/home/claude/dds-fuzz-eval/build/CMakeFiles/rebuild_cache.dir
