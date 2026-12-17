@@ -9,19 +9,28 @@ reassembly at all — confirmed directly, not just by reading source).
 Details, reproduction steps, and a coverage comparison are in
 `fastdds-ext/README.md` and `fastdds-ext/REPRODUCE.md`.
 
-**A crash was found in the real library and is deliberately not detailed
-in this public repo yet.** It looks like a genuine, apparently-unpatched
-unbounded-allocation issue (same structural class as this repo's own
-Bug B, independently found in the real DATA_FRAG reassembly path, not
-copied from the model). Full technical detail, the trigger, and the ASan
-trace are written up privately (not committed here) pending: (1) a more
-careful check that it isn't a near-duplicate of an existing GHSA advisory,
-and (2) private disclosure to eProsima via GitHub's "Report a
-vulnerability" flow on eProsima/Fast-DDS before any public detail,
-including in this repo, a paper, or a poster. This is standard practice
-for a live finding in software used in ROS 2 deployments — not optional
-caution. Ask Claude (this session or a new one) for the write-up when
-ready to act on it; it knows where it's kept.
+**The crash the extended harness found is already a known, public CVE —
+not a new finding, and there is nothing to privately disclose.** It is
+[CVE-2026-63340](https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-wv5q-wgv8-qh6v)
+(CWE-789, CVSS 7.5 HIGH, published by GitHub on 2026-12-08, public PoC
+already released). The advisory's own description —  "MessageReceiver.cpp
+accepts the size, StatefulReader reserves a cache, and BaseReader can
+derive the allocation size from the CDR payload without a
+deployment-level bound when fixed payload sizing is not used... the
+default PREALLOCATED_WITH_REALLOC_MEMORY_MODE is relevant to the
+reported path; fixed-size PREALLOCATED deployments were not observed to
+be affected" — matches this session's independent finding exactly,
+including the fixed-vs-realloc memory-policy distinction. No fixed
+version has been identified yet as of this writing.
+
+This session's extended harness rediscovered this CVE on its own, with
+no prior knowledge of the advisory, within under an hour of being
+pointed at the real library — a genuine, independent confirmation of
+both the bug and the reachability-gap methodology that found it. That's
+the honest, verifiable claim worth making about this work (for a resume,
+interview, or write-up): not "found a new 0-day," but "independently
+reproduced a real, recently-published, CVSS-7.5 CVE via a reachability
+gap analysis, same day it would have taken to just read about it."
 
 Two research directions remain, from kt's own roadmap (P2: "find and fix
 in robot middleware"). Direction 2 is entirely unstarted; direction 1 is

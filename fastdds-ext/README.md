@@ -55,15 +55,24 @@ actual point: the stock harness's 2.78M executions cannot, by construction,
 exercise `process_data_frag_msg` at all; the extended harness's far fewer
 executions reach it on essentially every relevant input.
 
-## A crash was found and is deliberately not detailed here
+## The extended harness found a crash — it's CVE-2026-63340, already public
 
-The extended harness found a crash in the real library within this
-session. It has not been pushed to this public repo pending a careful
-check and, if it holds up, responsible private disclosure to the
-maintainers — this is standard practice for a live, apparently-unpatched
-finding in software used in ROS 2 deployments, not a project-management
-choice. `notes/next-steps.md` is updated with the state of that process
-without repeating trigger details.
+Found within this session, before checking whether it was already known:
+an attacker-declared `sampleSize` in a DATA_FRAG submessage drives an
+unbounded allocation in `BaseReader::reserve_cache`, with no cap under
+the library's default `PREALLOCATED_WITH_REALLOC_MEMORY_MODE`. Before
+writing this up as a new finding, a check turned up
+[GHSA-wv5q-wgv8-qh6v / CVE-2026-63340](https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-wv5q-wgv8-qh6v)
+(CWE-789, CVSS 7.5, published 2026-12-08, public PoC already out) —
+same mechanism, same memory-policy caveat, already disclosed nine days
+before this session. There was nothing left to privately report.
+
+What's worth keeping from this: the extended harness rediscovered a
+real, serious CVE independently, with zero prior knowledge of the
+advisory, essentially as soon as it could reach the vulnerable code —
+a genuine (if small) validation that the reachability-gap methodology
+above finds real bugs, not just plausible-looking ones. Full detail in
+`notes/next-steps.md`.
 
 ## Known limitations of this extension, stated plainly
 
