@@ -1,0 +1,6 @@
+bug=bug3-unknown-sender patch=none base=4e666856c
+APPLY   OK 
+BUILD   OK
+CRASH   STILL THERE rc=1, 0 pass, 6 fail; 
+TALK    19 pass, 0 fail
+VERDICT NOT FIXED

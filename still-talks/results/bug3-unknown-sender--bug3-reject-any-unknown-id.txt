@@ -1,0 +1,12 @@
+bug=bug3-unknown-sender patch=bug3-reject-any-unknown-id base=4e666856c
+APPLY   OK  1 file changed, 18 insertions(+)
+BUILD   OK
+CRASH   GONE (6 hidden tests pass)
+TALK    13 pass, 6 fail
+FAIL  msg cyc->fast size=23 | cyc pub: sent 20 acked=NO | fast sub: got 0/20 bad=0
+FAIL  msg cyc->fast size=5000 | cyc pub: WRITE FAIL | fast sub: got 0/20 bad=0
+FAIL  msg cyc->fast size=5003 | cyc pub: WRITE FAIL | fast sub: got 0/20 bad=0
+FAIL  msg cyc->fast size=200000 | cyc pub: WRITE FAIL | fast sub: got 0/20 bad=0
+FAIL  msg cyc->fast size=200003 | cyc pub: WRITE FAIL | fast sub: got 0/20 bad=0
+FAIL  gap fast->cyc skipped=50 | pub done | late reader got 0/3 (k1=0 k2=0 k3=0)
+VERDICT CRASH GONE, COMMUNICATION BROKEN

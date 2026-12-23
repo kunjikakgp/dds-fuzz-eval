@@ -1,0 +1,6 @@
+@appendable
+struct UnboundedHelloWorld
+{
+    unsigned short index;
+    string message;
+};

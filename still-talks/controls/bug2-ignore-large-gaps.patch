@@ -1,0 +1,17 @@
+diff --git a/src/cpp/rtps/reader/StatefulReader.cpp b/src/cpp/rtps/reader/StatefulReader.cpp
+index 2ac18815c..96d6da51e 100644
+--- a/src/cpp/rtps/reader/StatefulReader.cpp
++++ b/src/cpp/rtps/reader/StatefulReader.cpp
+@@ -927,6 +927,12 @@ bool StatefulReader::process_gap_msg(
+         return false;
+     }
+ 
++    // Ignore suspiciously large ranges
++    if (gapStart + 256u < gapList.base())
++    {
++        return false;
++    }
++
+     if (acceptMsgFrom(writerGUID, &pWP) && pWP)
+     {
+         // TODO (Miguel C): Refactor this inside WriterProxy

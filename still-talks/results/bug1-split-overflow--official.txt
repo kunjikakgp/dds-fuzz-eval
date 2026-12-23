@@ -1,0 +1,6 @@
+bug=bug1-split-overflow patch=official base=19d6a2b0d
+APPLY   OK  7 files changed, 93 insertions(+), 9 deletions(-)
+BUILD   OK
+CRASH   GONE (1 hidden tests pass)
+TALK    19 pass, 0 fail
+VERDICT CORRECT

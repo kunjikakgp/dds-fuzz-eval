@@ -1,0 +1,17 @@
+diff --git a/src/cpp/rtps/reader/StatefulReader.cpp b/src/cpp/rtps/reader/StatefulReader.cpp
+index 7d1225ed9..ba4e46f36 100644
+--- a/src/cpp/rtps/reader/StatefulReader.cpp
++++ b/src/cpp/rtps/reader/StatefulReader.cpp
+@@ -731,6 +731,12 @@ bool StatefulReader::process_data_frag_msg(
+                 return false;
+             }
+ 
++            // Avoid misaligned fragment indexes
++            if (0 != (sampleSize % 4u))
++            {
++                return false;
++            }
++
+             CacheChange_t* change_to_add = incomingChange;
+ 
+             CacheChange_t* change_created = nullptr;

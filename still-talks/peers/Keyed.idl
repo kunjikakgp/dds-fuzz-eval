@@ -1,0 +1,7 @@
+@appendable
+struct KeyedHelloWorld
+{
+    @key unsigned short key;
+    unsigned short index;
+    string<128> message;
+};
