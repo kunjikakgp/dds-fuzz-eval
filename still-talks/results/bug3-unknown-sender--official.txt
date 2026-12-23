@@ -1,6 +1,6 @@
 bug=bug3-unknown-sender patch=official base=4e666856c
-APPLY   OK  2 files changed, 46 insertions(+), 2 deletions(-)
+APPLY   OK  3 files changed, 47 insertions(+), 3 deletions(-)
 BUILD   OK
 CRASH   GONE (6 hidden tests pass)
-TALK    19 pass, 0 fail
+TALK    27 pass, 0 fail
 VERDICT CORRECT

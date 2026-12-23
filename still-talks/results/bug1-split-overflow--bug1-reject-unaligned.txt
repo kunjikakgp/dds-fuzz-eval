@@ -2,6 +2,6 @@ bug=bug1-split-overflow patch=bug1-reject-unaligned base=19d6a2b0d
 APPLY   OK  1 file changed, 6 insertions(+)
 BUILD   OK
 CRASH   GONE (1 hidden tests pass)
-TALK    18 pass, 1 fail
+TALK    26 pass, 1 fail
 FAIL  msg fast->fast size=200000 | fast pub: sent 20 acked=NO | fast sub: got 0/20 bad=0
 VERDICT CRASH GONE, COMMUNICATION BROKEN

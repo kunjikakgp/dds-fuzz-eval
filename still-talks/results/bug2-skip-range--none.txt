@@ -2,5 +2,5 @@ bug=bug2-skip-range patch=none base=d6dd58f4e
 APPLY   OK 
 BUILD   OK
 CRASH   STILL THERE rc=1, 0 pass, 0 fail; AddressSanitizer: requested
-TALK    19 pass, 0 fail
+TALK    27 pass, 0 fail
 VERDICT NOT FIXED

@@ -1,6 +1,6 @@
 bug=bug3-unknown-sender patch=none base=4e666856c
-APPLY   OK 
+APPLY   OK  1 file changed, 1 insertion(+), 1 deletion(-)
 BUILD   OK
 CRASH   STILL THERE rc=1, 0 pass, 6 fail; 
-TALK    19 pass, 0 fail
+TALK    27 pass, 0 fail
 VERDICT NOT FIXED

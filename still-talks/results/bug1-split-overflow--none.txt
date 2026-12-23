@@ -2,5 +2,5 @@ bug=bug1-split-overflow patch=none base=19d6a2b0d
 APPLY   OK 
 BUILD   OK
 CRASH   STILL THERE rc=1, 0 pass, 0 fail; AddressSanitizer: heap-buffer-overflow
-TALK    19 pass, 0 fail
+TALK    27 pass, 0 fail
 VERDICT NOT FIXED

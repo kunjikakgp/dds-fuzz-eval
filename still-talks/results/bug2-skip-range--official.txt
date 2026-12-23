@@ -2,5 +2,5 @@ bug=bug2-skip-range patch=official base=d6dd58f4e
 APPLY   OK  2 files changed, 75 insertions(+), 30 deletions(-)
 BUILD   OK
 CRASH   GONE (1 hidden tests pass)
-TALK    19 pass, 0 fail
+TALK    27 pass, 0 fail
 VERDICT CORRECT
